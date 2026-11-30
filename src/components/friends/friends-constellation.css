@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Friends Constellation — Backdrop, Stage, Telemetry Card & Star Forge Modal
+   Supports dark mode ("极夜地平线") & [data-theme="light"] ("浅色古典星图")
+   ========================================================================== */
+
+.friends-horizon-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #02040a;
+}
+
+[data-theme="light"] .friends-horizon-backdrop {
+  background: #fbf9f3;
+}
+
+.friends-horizon-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.friends-horizon-base {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.friends-galaxy-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.72),
+    #000 18%,
+    #000 72%,
+    rgba(0, 0, 0, 0.12) 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.72),
+    #000 18%,
+    #000 72%,
+    rgba(0, 0, 0, 0.12) 92%,
+    transparent
+  );
+}
+
+.friends-galaxy-layer .friend-galaxy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.friends-horizon-fg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.friends-experience-root {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.friends-constellation-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 64vh, 640px);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.friends-constellation-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* --------------------------------------------------------------------------
+   Telemetry Card (Desktop floating frosted card -> Mobile slide-up drawer)
+   -------------------------------------------------------------------------- */
+
+.friends-telemetry-backdrop {
+  display: none;
+}
+
+.friends-telemetry-card {
+  position: absolute;
+  top: 24px;
+  right: 16px;
+  z-index: 20;
+  width: 290px;
+  max-width: calc(100% - 32px);
+  padding: 18px 18px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 184, 232, 0.2);
+  background: rgba(8, 13, 24, 0.72);
+  color: #edf4ff;
+  box-shadow:
+    0 20px 44px rgba(2, 6, 16, 0.52),
+    inset 0 1px 0 rgba(224, 242, 254, 0.08);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  animation: friends-card-fade-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] .friends-telemetry-card {
+  border-color: rgba(51, 86, 138, 0.16);
+  background: rgba(255, 252, 247, 0.86);
+  color: #1f334d;
+  box-shadow:
+    0 16px 36px rgba(34, 56, 88, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.friends-telemetry-card button {
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Star Forge Modal (Centered frosted-glass dialog)
+   -------------------------------------------------------------------------- */
+
+.friends-forge-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(2, 5, 14, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: friends-backdrop-fade 180ms ease-out;
+}
+
+[data-theme="light"] .friends-forge-backdrop {
+  background: rgba(26, 40, 64, 0.28);
+}
+
+.friends-forge-modal {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 22px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 184, 232, 0.22);
+  background: rgba(8, 14, 26, 0.86);
+  color: #edf4ff;
+  box-shadow:
+    0 28px 64px rgba(1, 4, 12, 0.64),
+    inset 0 1px 0 rgba(224, 242, 254, 0.1);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  animation: friends-modal-pop 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] .friends-forge-modal {
+  border-color: rgba(51, 86, 138, 0.18);
+  background: rgba(255, 252, 247, 0.94);
+  color: #1e324c;
+  box-shadow:
+    0 24px 56px rgba(28, 48, 78, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.friends-forge-modal input,
+.friends-forge-modal textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 11px;
+  border: 1px solid rgba(148, 184, 232, 0.22);
+  border-radius: 10px;
+  background: rgba(4, 9, 20, 0.64);
+  color: #edf4ff;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.friends-forge-modal input::placeholder,
+.friends-forge-modal textarea::placeholder {
+  color: rgba(164, 186, 214, 0.56);
+}
+
+.friends-forge-modal input:focus,
+.friends-forge-modal textarea:focus {
+  outline: none;
+  border-color: rgba(125, 211, 252, 0.68);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+[data-theme="light"] .friends-forge-modal input,
+[data-theme="light"] .friends-forge-modal textarea {
+  border-color: rgba(51, 86, 138, 0.2);
+  background: rgba(255, 255, 255, 0.84);
+  color: #1d314a;
+}
+
+[data-theme="light"] .friends-forge-modal input::placeholder,
+[data-theme="light"] .friends-forge-modal textarea::placeholder {
+  color: rgba(67, 92, 124, 0.55);
+}
+
+[data-theme="light"] .friends-forge-modal input:focus,
+[data-theme="light"] .friends-forge-modal textarea:focus {
+  border-color: rgba(42, 74, 124, 0.58);
+  box-shadow: 0 0 0 3px rgba(51, 86, 138, 0.12);
+}
+
+.friends-forge-modal pre {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 184, 232, 0.18);
+  border-radius: 10px;
+  background: rgba(3, 8, 18, 0.58);
+  color: #dbeafe;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="light"] .friends-forge-modal pre {
+  border-color: rgba(51, 86, 138, 0.16);
+  background: rgba(242, 238, 229, 0.72);
+  color: #243b59;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Mobile Breakpoint (<= 700px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .friends-constellation-stage {
+    height: clamp(420px, 62vh, 540px);
+  }
+
+  .friends-telemetry-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(2, 6, 16, 0.44);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    animation: friends-backdrop-fade 180ms ease-out;
+  }
+
+  [data-theme="light"] .friends-telemetry-backdrop {
+    background: rgba(26, 40, 64, 0.22);
+  }
+
+  .friends-telemetry-card {
+    position: fixed;
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 60;
+    width: auto;
+    max-width: none;
+    max-height: 72vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    animation: friends-drawer-slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .friends-forge-backdrop {
+    padding: 12px;
+  }
+
+  .friends-forge-modal {
+    padding: 18px 16px;
+    border-radius: 16px;
+    max-height: 90vh;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Animations & Reduced Motion
+   -------------------------------------------------------------------------- */
+
+@keyframes friends-card-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes friends-drawer-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes friends-modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes friends-backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .friends-telemetry-backdrop,
+  .friends-telemetry-card,
+  .friends-forge-backdrop,
+  .friends-forge-modal {
+    animation: none !important;
+  }
+
+  .friends-forge-modal input,
+  .friends-forge-modal textarea {
+    transition: none !important;
+  }
+}

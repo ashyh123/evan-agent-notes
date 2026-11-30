@@ -509,7 +509,9 @@ const Galaxy = ({
 
     const scene = document.querySelector('[data-friend-sky]') ?? container;
     const onDoubleClick = event => {
-      const onControl = event.target instanceof Element && event.target.closest('a, button');
+      const onControl =
+        event.target instanceof Element &&
+        event.target.closest('a, button, input, textarea, .friends-telemetry-card, .friends-forge-modal');
       if (!settingsRef.current.clickWarp || reduce || onControl) return;
       state.boost = Math.min(1.6, state.boost + 1);
       wake();
@@ -528,6 +530,12 @@ const Galaxy = ({
       wake();
     };
 
+    const onFriendsWarp = () => {
+      if (reduce) return;
+      state.boost = Math.min(1.6, state.boost + 1.15);
+      wake();
+    };
+
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
     const intersection = new IntersectionObserver(entries => {
@@ -540,6 +548,7 @@ const Galaxy = ({
     intersection.observe(container);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     scene.addEventListener('dblclick', onDoubleClick);
+    window.addEventListener('friends:warp', onFriendsWarp);
     window.addEventListener('pointerup', onPointerUp, { passive: true });
     window.addEventListener('pointercancel', onPointerUp, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
@@ -548,9 +557,11 @@ const Galaxy = ({
 
     const repelling = initial.autoCenterRepulsion > 0 || (initial.mouseInteraction && initial.mouseRepulsion);
     const tinted = initial.palette.length > 0;
-    if (initial.clickWarp || initial.intro) entry(tinted, false, true);
-    if (repelling) entry(tinted, true, false);
-    if (repelling && initial.clickWarp) entry(tinted, true, true);
+    entry(tinted, false, true);
+    if (repelling) {
+      entry(tinted, true, false);
+      entry(tinted, true, true);
+    }
 
     let lastDpr = settingsRef.current.dpr;
     wakeRef.current = () => {
@@ -571,6 +582,7 @@ const Galaxy = ({
       intersection.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       scene.removeEventListener('dblclick', onDoubleClick);
+      window.removeEventListener('friends:warp', onFriendsWarp);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
